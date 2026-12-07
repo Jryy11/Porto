@@ -2398,3 +2398,103 @@ textarea {
     animation: none
   }
 }
+
+/* =========================================================
+   PERBAIKAN TAMPILAN HP (mobile)
+   ========================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%
+}
+
+.lead strong {
+  color: #fff;
+  font-weight: 700
+}
+
+/* kartu sertifikat tidak boleh lebih lebar dari layar kecil */
+.certs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 370px))
+}
+
+/* teks panjang (email, dll) tidak mendorong kotak keluar layar */
+.soc span {
+  min-width: 0;
+  overflow-wrap: anywhere
+}
+
+@media(max-width:860px) {
+
+  /* NAVBAR: sebelumnya selebar ±490px sehingga terpotong di HP
+     dan membuat browser memperkecil seluruh halaman */
+  .nav {
+    max-width: calc(100vw - 12px);
+    gap: 2px;
+    padding: 4px
+  }
+
+  .nav a {
+    padding: 8px clamp(5px, 1.9vw, 14px);
+    font-size: clamp(.62rem, 2.9vw, .86rem);
+    white-space: nowrap
+  }
+
+  .nav .sep {
+    margin: 6px 2px;
+    flex: none
+  }
+
+  .sndbtn {
+    flex: none;
+    width: 32px
+  }
+
+  .nav .pill {
+    top: 4px;
+    bottom: 4px
+  }
+
+  /* kartu ID sedikit lebih ramping agar ada ruang untuk scroll di kiri-kanan */
+  .idcard {
+    width: min(210px, 54vw)
+  }
+
+  /* petunjuk melayang tidak boleh melebihi lebar kotaknya */
+  .s3hint {
+    max-width: 94%
+  }
+
+  /* "Tarik kartunya" jangan tertutup kartu ID */
+  .cardhint {
+    bottom: -34px
+  }
+}
+
+/* layar sentuh: foto "About" jangan mengunci scroll halaman */
+@media(pointer:coarse) {
+  .face {
+    touch-action: pan-y
+  }
+}
+
+/* HP sangat kecil (≤350px, mis. 320px): rapatkan navbar sedikit lagi */
+@media(max-width:350px) {
+  .nav .sep {
+    display: none
+  }
+
+  .nav a {
+    padding: 8px 4px;
+    font-size: .6rem
+  }
+
+  .sndbtn {
+    width: 28px
+  }
+}
+
+/* kartu ID yang berayun tidak boleh melebarkan halaman
+   (di HP browser akan memperkecil seluruh tampilan bila ada yang menjulur keluar) */
+#home {
+  overflow-x: clip
+}
